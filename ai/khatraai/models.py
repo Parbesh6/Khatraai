@@ -6,7 +6,7 @@ class Prompt(models.Model):
     prompt_text = models.TextField()
     category= models.ForeignKey('Category', on_delete=models.CASCADE, null=True, blank=True, related_name='prompts')
     tools = models.ForeignKey('Tool', on_delete=models.CASCADE, null=True, blank=True, related_name='prompts')
-
+    image_name = models.ImageField(upload_to="products/", null =True, blank=True)
 
     def __str__(self):
         return self.title

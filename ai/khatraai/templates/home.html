@@ -121,11 +121,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
   <form class="filters" method="get" action="/" role="search">
     <input type="search" name="q" value="{{ q }}" placeholder="Search by title, prompt, category or tool" aria-label="Search prompts">
     <select name="category" aria-label="Category" onchange="this.form.submit()">
-      <option value="">All categories</option>
+      <option value="">Categories</option>
       {% for c in categories %}<option value="{{ c.category_name }}" {% if selected_category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.category_name }}</option>{% endfor %}
     </select>
     <select name="tool" aria-label="AI tool" onchange="this.form.submit()">
-      <option value="">All AI tools</option>
+      <option value="">All tools</option>
       {% for t in tools %}<option value="{{ t.best_at }}" {% if selected_tool == t.id|stringformat:"s" %}selected{% endif %}>{{ t.tool_name }}</option>{% endfor %}
     </select>
     <button type="submit">Search</button>
